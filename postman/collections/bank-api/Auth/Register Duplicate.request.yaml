@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"firstName\": \"Luz\",\r
+
+    \  \"lastName\": \"Noceda\",\r
+
+    \  \"email\": \"luz.noceda@bonesborough.example\",\r
+
+    \  \"password\": \"EatThatSucker!\"\r
+
+    }"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('Duplicate email is refused with 409', () =>
+      pm.response.to.have.status(409));
+    language: text/javascript
+settings: {}
+order: 3000

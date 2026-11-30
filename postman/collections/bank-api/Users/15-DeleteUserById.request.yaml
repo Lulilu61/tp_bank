@@ -1,0 +1,6 @@
+$kind: http-request
+name: 15:DeleteUserById
+url: "{{baseUrl}}/api/users/{{userId}}"
+method: DELETE
+settings: {}
+order: 14000

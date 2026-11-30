@@ -1,0 +1,26 @@
+$kind: http-request
+name: 22:NewAccountIncorrectAccountType
+url: "{{baseUrl}}/api/accounts"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": \"{{userId}}\",\r
+
+    \  \"iban\": \"BI00BONESBOROUGH0001\",\r
+
+    \  \"type\": \"nope\",\r
+
+    \  \"label\": \"Main account\",\r
+
+    \  \"balanceCents\": 10000\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Invalid account type', () =>
+      pm.response.to.have.status(400));\r\n"
+    language: text/javascript
+settings: {}
+order: 5000

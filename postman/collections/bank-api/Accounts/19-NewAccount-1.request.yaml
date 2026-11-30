@@ -1,0 +1,29 @@
+$kind: http-request
+name: 19:NewAccount
+url: "{{baseUrl}}/api/accounts"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": \"{{userId}}\",\r
+
+    \  \"iban\": \"BI00BONESBOROUGH0002\",\r
+
+    \  \"type\": \"savings\",\r
+
+    \  \"label\": \"Main account\",\r
+
+    \  \"balanceCents\": 8000\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 201) {\r
+
+      \  pm.collectionVariables.set('accountId', pm.response.json()._id);\r
+
+      }"
+    language: text/javascript
+settings: {}
+order: 1000

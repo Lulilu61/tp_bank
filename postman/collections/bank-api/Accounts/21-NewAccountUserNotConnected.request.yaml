@@ -1,0 +1,25 @@
+$kind: http-request
+name: 21:NewAccountUserNotConnected
+url: "{{baseUrl}}/api/accounts"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": \"{{otherUserId}}\",\r
+
+    \  \"iban\": \"BI00BONESBOROUGH0001\",\r
+
+    \  \"type\": \"checking\",\r
+
+    \  \"label\": \"Main account\",\r
+
+    \  \"balanceCents\": 15000\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.test('IBAN already exist', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings: {}
+order: 4000

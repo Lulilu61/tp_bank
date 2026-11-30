@@ -1,0 +1,10 @@
+$kind: http-request
+name: 38:DeleteEmptyAccount
+url: "{{baseUrl}}/api/accounts/{{emptyAccountId}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: pm.test('Account deleted', () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 21000

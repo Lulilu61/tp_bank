@@ -1,0 +1,13 @@
+$kind: http-request
+name: 11:CreateUserNoBody
+url: "{{baseUrl}}/api/users"
+method: POST
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: pm.test('No body', () => pm.response.to.have.status(400));
+    language: text/javascript
+settings: {}
+order: 10000

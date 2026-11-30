@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/lookup?iban=abc"
+method: GET
+queryParams:
+  iban: abc
+scripts:
+  - type: afterResponse
+    code: pm.test('Unknown iban', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 2000

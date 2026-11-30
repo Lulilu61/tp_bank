@@ -1,0 +1,17 @@
+$kind: http-request
+name: 13:UpdateUserInvalidEmail
+url: "{{baseUrl}}/api/users/{{userId}}"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"not-an-email\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.test('Invalid email', () => pm.response.to.have.status(400));
+    language: text/javascript
+settings: {}
+order: 11437

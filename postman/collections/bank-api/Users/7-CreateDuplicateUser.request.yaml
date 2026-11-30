@@ -1,0 +1,21 @@
+$kind: http-request
+name: 7:CreateDuplicateUser
+url: "{{baseUrl}}/api/users"
+method: POST
+body:
+  type: json
+  content: "{ \r
+
+    \    \"firstName\": \"Willow\", \r
+
+    \    \"lastName\": \"Park\", \r
+
+    \    \"email\": \"willow.park@bonesborough.example\" \r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.test('User already exist', () => pm.response.to.have.status(409));
+    language: text/javascript
+settings: {}
+order: 5019

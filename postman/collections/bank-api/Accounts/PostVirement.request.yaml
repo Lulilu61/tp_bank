@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/{{accountId}}/transfers"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"amountCents\": 1000,\r
+
+    \  \"toIban\": \"BI00BONESBOROUGH0001\"\r
+
+    }"
+order: 26000

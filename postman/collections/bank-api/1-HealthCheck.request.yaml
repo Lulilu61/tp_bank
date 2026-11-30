@@ -1,0 +1,8 @@
+$kind: http-request
+name: 1:HealthCheck
+url: "{{baseUrl}}/api/health"
+method: GET
+auth:
+  type: noauth
+settings: {}
+order: 4000

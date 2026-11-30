@@ -1,0 +1,17 @@
+$kind: http-request
+name: 14:UpdateUserNoId
+url: "{{baseUrl}}/api/users//000000000000000000000000"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"lastName\": \"Noceda\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.test('Invalid id', () => pm.response.to.have.status(400));
+    language: text/javascript
+settings: {}
+order: 12000

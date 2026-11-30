@@ -1,0 +1,25 @@
+$kind: http-request
+name: 6:NewUser
+url: "{{baseUrl}}/api/users"
+method: POST
+body:
+  type: json
+  content: "{ \r
+
+    \    \"firstName\": \"Willow\", \r
+
+    \    \"lastName\": \"Park\", \r
+
+    \    \"email\": \"willow.park@bonesborough.example\" \r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 201) {\r
+
+      \  pm.collectionVariables.set('userId', pm.response.json()._id);\r
+
+      }"
+    language: text/javascript
+settings: {}
+order: 4497

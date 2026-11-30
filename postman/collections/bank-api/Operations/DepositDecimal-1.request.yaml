@@ -1,0 +1,13 @@
+$kind: http-request
+name: DepositDecimal
+url: "{{baseUrl}}/api/accounts/{{accountId}}/deposits"
+method: POST
+body:
+  type: json
+  content: '{ "amountCents": 12.5, "source": "counter" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('A deposit cant have decimal', () =>
+      pm.response.to.have.status(400));
+    language: text/javascript
+order: 4000

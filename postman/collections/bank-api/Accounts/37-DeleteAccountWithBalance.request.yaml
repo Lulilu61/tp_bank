@@ -1,0 +1,10 @@
+$kind: http-request
+name: 37:DeleteAccountWithBalance
+url: "{{baseUrl}}/api/accounts/{{accountId}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: pm.test('Cant delete account with balance', () => pm.response.to.have.status(409));
+    language: text/javascript
+settings: {}
+order: 20838

@@ -1,0 +1,17 @@
+$kind: http-request
+name: 12:UpdateUserLastName
+url: "{{baseUrl}}/api/users/{{userId}}"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"lastName\": \"Noceda\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.test('Lastname updated', () => pm.response.to.have.status(200));
+    language: text/javascript
+settings: {}
+order: 11000

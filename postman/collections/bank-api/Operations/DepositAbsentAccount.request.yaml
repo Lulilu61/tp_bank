@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/000000000000000000000000/deposits"
+method: POST
+body:
+  type: json
+  content: '{ "amountCents": 100, "source": "counter" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('Absent account', () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 8000

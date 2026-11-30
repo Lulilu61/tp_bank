@@ -1,5 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}/api/users/{{userId}}"
-method: GET
-settings: {}
-order: 7000

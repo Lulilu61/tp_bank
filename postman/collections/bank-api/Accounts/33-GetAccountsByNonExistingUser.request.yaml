@@ -1,0 +1,10 @@
+$kind: http-request
+name: 33:GetAccountsByNonExistingUser
+url: "{{baseUrl}}/api/accounts/000000000000000000000000\t"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test('Invalid id', () => pm.response.to.have.status(404));
+    language: text/javascript
+settings: {}
+order: 16000

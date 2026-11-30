@@ -1,0 +1,9 @@
+$kind: http-request
+name: 18:UnknownRoute
+url: "{{baseUrl}}/api"
+method: POST
+scripts:
+  - type: afterResponse
+    code: pm.test('Route unknown', () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 15000

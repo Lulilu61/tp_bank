@@ -1,0 +1,31 @@
+$kind: http-request
+name: 27:ListAccountsTypeSavings
+url: "{{baseUrl}}/api/accounts?type=savings"
+method: GET
+queryParams:
+  - key: type
+    value: savings
+    $type: |-
+      {
+        "type": "",
+        "format": "",
+        "required": false,
+        "deprecated": false,
+        "default": "",
+        "enum": [],
+        "pattern": "",
+        "minLength": "",
+        "maxLength": "",
+        "minItems": "",
+        "maxItems": "",
+        "minimum": "",
+        "maximum": "",
+        "uniqueItems": false
+      }
+scripts:
+  - type: afterResponse
+    code: "pm.test('List of savings accounts', () =>
+      pm.response.to.have.status(200));\r\n"
+    language: text/javascript
+settings: {}
+order: 10000

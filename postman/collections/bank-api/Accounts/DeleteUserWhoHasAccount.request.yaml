@@ -2,4 +2,4 @@ $kind: http-request
 url: "{{baseUrl}}/api/users/{{userId}}"
 method: DELETE
 settings: {}
-order: 20000
+order: 22000

@@ -1,0 +1,11 @@
+$kind: http-request
+name: 31:ReadAccountById
+url: "{{baseUrl}}/api/accounts/{{accountId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test('List of savings accounts', () =>
+      pm.response.to.have.status(200));\r\n"
+    language: text/javascript
+settings: {}
+order: 14000

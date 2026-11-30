@@ -1,0 +1,10 @@
+$kind: http-request
+name: 5:AbsentId
+url: "{{baseUrl}}/api/users/000000000000000000000000"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test('Absent id', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings: {}
+order: 4000

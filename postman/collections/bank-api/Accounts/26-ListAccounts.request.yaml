@@ -1,0 +1,10 @@
+$kind: http-request
+name: 26:ListAccounts
+url: "{{baseUrl}}/api/accounts"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test('List of accounts', () => pm.response.to.have.status(200));\r\n"
+    language: text/javascript
+settings: {}
+order: 9000

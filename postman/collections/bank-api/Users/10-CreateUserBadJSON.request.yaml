@@ -1,0 +1,13 @@
+$kind: http-request
+name: 10:CreateUserBadJSON
+url: "{{baseUrl}}/api/users"
+method: POST
+body:
+  type: json
+  content: "{bad json"
+scripts:
+  - type: afterResponse
+    code: pm.test('Bad JSON', () => pm.response.to.have.status(400));
+    language: text/javascript
+settings: {}
+order: 9000

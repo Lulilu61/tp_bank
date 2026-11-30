@@ -1,0 +1,13 @@
+$kind: http-request
+name: 36:UpdateIban
+url: "{{baseUrl}}/api/accounts/{{accountId}}"
+method: PATCH
+body:
+  type: json
+  content: '{ "iban": "FR0000000000000000000000000" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('Cant patch IBAN', () => pm.response.to.have.status(400));
+    language: text/javascript
+settings: {}
+order: 19000

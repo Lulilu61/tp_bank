@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/{{otherAccountId}}/deposits"
+method: POST
+body:
+  type: json
+  content: '{ "amountCents": 100, "source": "counter" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('Cant deposit on another account', () =>
+      pm.response.to.have.status(403));
+    language: text/javascript
+order: 7000

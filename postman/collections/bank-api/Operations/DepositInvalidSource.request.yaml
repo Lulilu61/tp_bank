@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/{{accountId}}/deposits"
+method: POST
+body:
+  type: json
+  content: '{ "amountCents": 500, "source": "atm" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('Invalid source', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 5000

@@ -1,0 +1,26 @@
+$kind: http-request
+name: 24:NewAccountBalanceCentsNeg
+url: "{{baseUrl}}/api/accounts"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": \"{{userId}}\",\r
+
+    \  \"iban\": \"BI00BONESBOROUGH0001\",\r
+
+    \  \"type\": \"checking\",\r
+
+    \  \"label\": \"Main account\",\r
+
+    \  \"balanceCents\": -100\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Invalid decimal balance', () =>
+      pm.response.to.have.status(400));\r\n"
+    language: text/javascript
+settings: {}
+order: 7000

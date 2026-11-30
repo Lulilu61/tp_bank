@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/{{accountId}}/deposits"
+method: POST
+body:
+  type: json
+  content: '{ "amountCents": 0, "source": "counter" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('A deposit cant be empty', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 9000

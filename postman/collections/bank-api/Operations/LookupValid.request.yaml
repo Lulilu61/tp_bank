@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/lookup?iban={{accountIban}}"
+method: GET
+queryParams:
+  iban: "{{accountIban}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Lookup iban', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 1000

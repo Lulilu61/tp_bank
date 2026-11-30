@@ -3,18 +3,31 @@ variables:
   - key: baseUrl
     value: ""
     disabled: false
-  - key: userId
-    value: ""
-    disabled: false
   - key: token
     secret: true
+    disabled: false
+  - key: userId
+    value: ""
     disabled: false
   - key: accountId
     value: ""
     disabled: false
+  - key: accountIban
+    value: ""
+    disabled: false
+  - key: otherUserId
+    value: ""
+    disabled: false
+  - key: otherAccountId
+    value: ""
+    disabled: false
+  - key: otherIban
+    value: ""
+    disabled: false
+  - key: emptyAccountId
+    value: ""
+    disabled: false
 auth:
-  - id: fc875ace-36f9-47de-bc2e-308171e96493
-    type: bearer
-    name: bearer auth
-    credentials:
-      token: "{{token}}"
+  type: bearer
+  credentials:
+    token: "{{token}}"

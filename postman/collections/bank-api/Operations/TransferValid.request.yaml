@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/accounts/{{accountId}}/transfers"
+method: POST
+body:
+  type: json
+  content: '{ "amountCents": 1000, "toIban": "{{otherIban}}" }'
+scripts:
+  - type: afterResponse
+    code: pm.test('Transfer valid', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 12000

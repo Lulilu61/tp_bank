@@ -1,0 +1,31 @@
+$kind: http-request
+name: 29:GetAccountByUserId
+url: "{{baseUrl}}/api/accounts?userId={{userId}}"
+method: GET
+queryParams:
+  - key: userId
+    value: "{{userId}}"
+    $type: |-
+      {
+        "type": "",
+        "format": "",
+        "required": false,
+        "deprecated": false,
+        "default": "",
+        "enum": [],
+        "pattern": "",
+        "minLength": "",
+        "maxLength": "",
+        "minItems": "",
+        "maxItems": "",
+        "minimum": "",
+        "maximum": "",
+        "uniqueItems": false
+      }
+scripts:
+  - type: afterResponse
+    code: "pm.test('List of users accounts', () =>
+      pm.response.to.have.status(200));\r\n"
+    language: text/javascript
+settings: {}
+order: 12000
