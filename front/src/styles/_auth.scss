@@ -1,0 +1,21 @@
+// Shared by the login and register pages
+.auth {
+  display: flex;
+  justify-content: center;
+
+  &__card {
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  &__switch {
+    margin: var(--space-6) 0 0;
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+}

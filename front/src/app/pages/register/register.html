@@ -1,1 +1,65 @@
-<p>register works!</p>
+<section class="container auth">
+  <div class="card auth__card">
+    <h1>Open your online access</h1>
+    <p class="text-muted">Bank with the Bonesborough Branch from anywhere on the Isles.</p>
+
+    @if (error(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field__label" for="firstName">First name</label>
+        <input class="field__input" id="firstName" autocomplete="given-name" formControlName="firstName"
+          [class.field__input--invalid]="showError('firstName')" />
+        @if (showError('firstName')) {
+          <span class="field__error">Enter your first name.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="lastName">Last name</label>
+        <input class="field__input" id="lastName" autocomplete="family-name" formControlName="lastName"
+          [class.field__input--invalid]="showError('lastName')" />
+        @if (showError('lastName')) {
+          <span class="field__error">Enter your last name.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email">Email</label>
+        <input class="field__input" id="email" type="email" autocomplete="email" formControlName="email"
+          [class.field__input--invalid]="showError('email')" />
+        @if (showError('email')) {
+          <span class="field__error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">Password</label>
+        <input class="field__input" id="password" type="password" autocomplete="new-password" formControlName="password"
+          [class.field__input--invalid]="showError('password')" />
+        @if (showError('password')) {
+          <span class="field__error">Your password must contain at least {{ minPasswordLength }} characters.</span>
+        } @else {
+          <span class="field__hint">At least {{ minPasswordLength }} characters.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="confirmPassword">Confirm password</label>
+        <input class="field__input" id="confirmPassword" type="password" autocomplete="new-password" formControlName="confirmPassword"
+          [class.field__input--invalid]="form.controls.confirmPassword.touched && form.hasError('passwordsMismatch')" />
+        @if (form.controls.confirmPassword.touched && form.hasError('passwordsMismatch')) {
+          <span class="field__error">The two passwords don't match.</span>
+        }
+      </div>
+
+      <button class="btn btn--primary auth__submit" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Opening your access…' : 'Open my access' }}
+      </button>
+    </form>
+
+    <p class="auth__switch">Already a client? <a routerLink="/login">Sign in</a></p>
+  </div>
+</section>

@@ -1,1 +1,50 @@
-<p>login works!</p>
+<section class="container auth">
+  <div class="card auth__card">
+    <h1>Sign in</h1>
+    <p class="text-muted">Access your Bonesborough Branch accounts.</p>
+
+    @if (error(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field__label" for="email">Email</label>
+        <input
+          class="field__input"
+          id="email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          [class.field__input--invalid]="form.controls.email.invalid && form.controls.email.touched"
+        />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <span class="field__error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">Password</label>
+        <input
+          class="field__input"
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          formControlName="password"
+          [class.field__input--invalid]="form.controls.password.invalid && form.controls.password.touched"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <span class="field__error">Enter your password.</span>
+        }
+      </div>
+
+      <button class="btn btn--primary auth__submit" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="auth__switch">
+      New to The Owl Bank? <a routerLink="/register">Open your online access</a>
+    </p>
+  </div>
+</section>

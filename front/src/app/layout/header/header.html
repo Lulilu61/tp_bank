@@ -1,1 +1,25 @@
-<p>header works!</p>
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__brand" routerLink="/dashboard">
+      <span class="header__logo" aria-hidden="true">
+        <span class="header__eye"></span>
+        <span class="header__eye"></span>
+      </span>
+      <span>
+        <span class="header__name">The Owl Bank</span>
+        <span class="header__branch">Bonesborough Branch</span>
+      </span>
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <nav class="header__nav" aria-label="Main navigation">
+        <a class="header__link" routerLink="/dashboard" routerLinkActive="header__link--active">Accounts</a>
+        <a class="header__link" routerLink="/profile" routerLinkActive="header__link--active">Profile</a>
+        @if (auth.currentUser(); as user) {
+          <span class="header__user">{{ user.firstName }}</span>
+        }
+        <button class="header__logout" type="button" (click)="auth.logout()">Sign out</button>
+      </nav>
+    }
+  </div>
+</header>
