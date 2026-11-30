@@ -20,21 +20,19 @@
   }
 
   &__logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 2px solid var(--color-brand);
-    border-radius: 50%;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
-  &__eye {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--color-brand);
+  &__logo-line {
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 2;
+  }
+
+  &__logo-fill {
+    fill: var(--color-brand);
   }
 
   &__name {
