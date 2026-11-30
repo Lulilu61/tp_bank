@@ -23,3 +23,25 @@ export interface CreateAccountBody {
 
 // PATCH /api/accounts/:id: only label and type can be modified
 export type UpdateAccountBody = Partial<Pick<BankAccount, 'label' | 'type'>>;
+
+// Money operations
+export type DepositSource = 'counter' | 'transfer';
+
+export interface DepositBody {
+  amountCents: number;
+  source: DepositSource;
+}
+
+export interface WithdrawalBody {
+  amountCents: number;
+}
+
+export interface TransferBody {
+  amountCents: number;
+  toIban: string;
+}
+
+// Response of GET /api/accounts/lookup
+export interface HolderName {
+  holderName: string;
+}
