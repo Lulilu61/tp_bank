@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  margin-top: calc(-1 * var(--space-8));
+}
+
+.hero {
+  color: var(--color-header-text);
+  background:
+    linear-gradient(rgb(43 27 63 / 0.7), rgb(43 27 63 / 0.85)),
+    url('/images/bonesborough.jpg') center / cover no-repeat,
+    var(--color-header-bg);
+
+    &__inner {
+    padding-block: var(--space-12) calc(var(--space-12) * 1.5);
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  &__title {
+    font-size: var(--text-2xl);
+    color: var(--color-header-text);
+  }
+
+  &__text {
+    color: var(--color-header-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  // Secondary button on a dark background
+  &__secondary {
+    color: var(--color-header-text);
+    border-color: var(--color-header-muted);
+
+    &:hover {
+      border-color: var(--color-header-text);
+    }
+  }
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+
+  &__title {
+    font-size: var(--text-lg);
+  }
+}

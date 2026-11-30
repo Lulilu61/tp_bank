@@ -1,1 +1,69 @@
-<p>profile works!</p>
+<section class="container profile">
+  <div>
+    <h1>Your profile</h1>
+    @if (auth.currentUser(); as user) {
+      <p class="text-muted">Client of the Bonesborough Branch since {{ user.createdAt | date: 'longDate' }}.</p>
+    }
+  </div>
+
+  <section class="card" aria-labelledby="details-title">
+    <h2 id="details-title">Personal details</h2>
+
+    @if (saveMessage(); as message) {
+      <p class="alert alert--success" role="status">{{ message }}</p>
+    }
+    @if (saveError(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="field">
+        <label class="field__label" for="firstName">First name</label>
+        <input class="field__input" id="firstName" autocomplete="given-name" formControlName="firstName"
+          [class.field__input--invalid]="showError('firstName')" />
+        @if (showError('firstName')) {
+          <span class="field__error">Enter your first name.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="lastName">Last name</label>
+        <input class="field__input" id="lastName" autocomplete="family-name" formControlName="lastName"
+          [class.field__input--invalid]="showError('lastName')" />
+        @if (showError('lastName')) {
+          <span class="field__error">Enter your last name.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email">Email</label>
+        <input class="field__input" id="email" type="email" autocomplete="email" formControlName="email"
+          [class.field__input--invalid]="showError('email')" />
+        @if (showError('email')) {
+          <span class="field__error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <button class="btn btn--primary" type="submit" [disabled]="busy()">Save changes</button>
+    </form>
+  </section>
+
+  <section class="card profile__danger" aria-labelledby="delete-title">
+    <h2 id="delete-title">Leave The Owl Bank</h2>
+    <p class="text-muted">All your accounts must be closed before your profile can be deleted.</p>
+
+    @if (deleteError(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+
+    @if (confirmingDelete()) {
+      <p>Delete your profile permanently? You will be signed out.</p>
+      <div class="profile__actions">
+        <button class="btn btn--danger" type="button" [disabled]="busy()" (click)="deleteProfile()">Yes, delete it</button>
+        <button class="btn btn--secondary" type="button" (click)="confirmingDelete.set(false)">Cancel</button>
+      </div>
+    } @else {
+      <button class="btn btn--danger" type="button" (click)="confirmingDelete.set(true); deleteError.set(null)">Delete my profile</button>
+    }
+  </section>
+</section>

@@ -1,0 +1,22 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <p class="hero__eyebrow">Bonesborough Branch</p>
+    <h1 class="hero__title">The bank that keeps an eye on your Snails</h1>
+    <p class="hero__text">
+      Everyday accounts, savings and transfers for witches, demons and humans of the Boiling Isles.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/register">Open your online access</a>
+      <a class="btn hero__secondary" routerLink="/login">Sign in</a>
+    </div>
+  </div>
+</section>
+
+<section class="container features" aria-label="What The Owl Bank offers">
+  @for (feature of features; track feature.title) {
+    <article class="card features__item">
+      <h2 class="features__title">{{ feature.title }}</h2>
+      <p class="text-muted">{{ feature.text }}</p>
+    </article>
+  }
+</section>

@@ -1,0 +1,17 @@
+.not-found {
+  display: flex;
+  justify-content: center;
+
+  &__card {
+    max-width: 30rem;
+    text-align: center;
+  }
+
+  &__code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--color-brand);
+  }
+}

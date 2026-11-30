@@ -2,7 +2,13 @@ import type { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/auth-guard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'The Owl Bank | Bonesborough Branch',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
   {
     path: 'login',
     canActivate: [guestGuard],
