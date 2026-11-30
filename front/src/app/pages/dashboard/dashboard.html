@@ -1,20 +1,85 @@
-<div class="container">
-  <h1>Your accounts</h1>
-  <p class="text-muted">Bonesborough Branch</p>
-
-  <div class="card">
-    <h3>Main account</h3>
-    <p class="amount">1 250,00 Snails</p>
-    <button class="btn btn--primary" type="button">Open an account</button>
-    <button class="btn btn--secondary" type="button">Edit</button>
-    <button class="btn btn--danger" type="button">Close account</button>
+<section class="container dashboard">
+  <div class="dashboard__head">
+    <div>
+      <h1>Your accounts</h1>
+      @if (auth.currentUser(); as user) {
+        <p class="text-muted">Welcome back, {{ user.firstName }}.</p>
+      }
+    </div>
+    <button class="btn btn--primary" type="button" (click)="toggleForm()">
+      {{ showForm() ? 'Cancel' : 'Open an account' }}
+    </button>
   </div>
 
-  <div class="field">
-    <label class="field__label" for="test">Email</label>
-    <input class="field__input" id="test" type="email" placeholder="luz.noceda@bonesborough.example" />
-  </div>
+  @if (showForm()) {
+    <form class="card dashboard__form" [formGroup]="form" (ngSubmit)="openAccount()" novalidate>
+      <h2>Open an account</h2>
 
-  <p class="alert alert--error">The balance must be zero before the account can be closed.</p>
-  <p class="alert alert--success">Account opened.</p>
-</div>
+      @if (formError(); as message) {
+        <p class="alert alert--error" role="alert">{{ message }}</p>
+      }
+
+      <div class="dashboard__form-grid">
+        <div class="field">
+          <label class="field__label" for="type">Account type</label>
+          <select class="field__input" id="type" formControlName="type">
+            <option value="checking">{{ typeLabels.checking }}</option>
+            <option value="savings">{{ typeLabels.savings }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="label">Name (optional)</label>
+          <input class="field__input" id="label" formControlName="label" placeholder="Hexes and potions" />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="openingSnails">Opening deposit (Snails)</label>
+          <input class="field__input" id="openingSnails" type="number" step="0.01" formControlName="openingSnails"
+            [class.field__input--invalid]="form.controls.openingSnails.invalid && form.controls.openingSnails.touched" />
+          @if (form.controls.openingSnails.invalid && form.controls.openingSnails.touched) {
+            <span class="field__error">Enter an amount between {{ minOpening }} and {{ maxOpening }} Snails.</span>
+          } @else {
+            <span class="field__hint">At least {{ minOpening }} Snails to open an account.</span>
+          }
+        </div>
+      </div>
+
+      <p class="field__hint">Your IBAN is assigned automatically by the bank.</p>
+      <button class="btn btn--primary" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Opening…' : 'Open the account' }}
+      </button>
+    </form>
+  }
+
+  @if (loading()) {
+    <p class="text-muted">Loading your accounts…</p>
+  } @else if (loadError(); as message) {
+    <p class="alert alert--error" role="alert">{{ message }}</p>
+  } @else {
+    <div class="dashboard__summary">
+      <span class="text-muted">Total balance</span>
+      <span class="amount dashboard__total">{{ totalCents() | snails }}</span>
+    </div>
+
+    <ul class="dashboard__grid">
+      @for (account of accounts(); track account._id) {
+        <li>
+          <a class="card account-card" [class.account-card--savings]="account.type === 'savings'"
+            [routerLink]="['/accounts', account._id]">
+            <span class="account-card__type">{{ typeLabels[account.type] }}</span>
+            <span class="account-card__label">{{ account.label || typeLabels[account.type] }}</span>
+            <span class="amount account-card__balance">{{ account.balanceCents | snails }}</span>
+            <span class="account-card__iban">{{ account.iban | iban }}</span>
+          </a>
+        </li>
+      } @empty {
+        <li class="card dashboard__empty">
+          <h2>Open your first account</h2>
+          <p class="text-muted">A checking account for everyday spending, or savings for later.</p>
+          <button class="btn btn--primary" type="button" (click)="toggleForm()">Open an account</button>
+        </li>
+      }
+    </ul>
+  }
+</section>
